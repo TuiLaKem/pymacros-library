@@ -50,6 +50,10 @@ HC_ACTION = 0
 WM_LBUTTONDOWN = 0x0201
 WM_RBUTTONDOWN = 0x0204
 WM_MOUSEMOVE = 0x0200
+
+
+WH_KEYBOARD_LL = 13
+WM_KEYUP = 0x0101
 """
 ===================================
         Missing Types
