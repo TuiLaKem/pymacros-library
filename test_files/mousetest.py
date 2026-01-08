@@ -1,6 +1,6 @@
 import ctypes
-from values import *
-import values as v
+from depends.values import *
+import depends.values as v
 from ctypes import wintypes, WINFUNCTYPE, Structure, c_int, POINTER
 from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR, POINT,DWORD
 import sys 

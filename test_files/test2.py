@@ -1,5 +1,5 @@
 import ctypes
-from values import *
+from depends.values import *
 from ctypes import wintypes, WINFUNCTYPE, Structure, c_int
 from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR
 import sys 

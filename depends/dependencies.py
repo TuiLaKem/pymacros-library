@@ -1,0 +1,126 @@
+import ctypes
+from depends.values import *
+import depends.values as v
+from ctypes import wintypes, WINFUNCTYPE, Structure, c_int, POINTER
+from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR, POINT,DWORD, WORD
+
+"""
+=============================
+    USER32 & KERNEL32
+=============================
+"""
+user32 = ctypes.windll.user32
+kernel32 = ctypes.windll.kernel32
+
+
+
+"""
+=============================
+        MISSING TYPES
+=============================
+"""
+
+WPARAM  = ctypes.c_uint64
+LRESULT = ctypes.c_int64 # LPARAM  = ctypes.c_ulonglong
+LPARAM = ctypes.c_uint64
+ULONG_PTR = ctypes.c_uint64 #typedef unsigned __int3264 ULONG_PTR;
+HCURSOR = wintypes.HANDLE
+
+"""
+Specify that it will take in the correct types, ensure no overflow(common issue)
+=============================
+    OVERFLOW PROTECTION
+=============================
+"""
+user32.CallNextHookEx.argtypes = [wintypes.HHOOK, ctypes.c_int, WPARAM, LPARAM]
+user32.CallNextHookEx.restype  = LRESULT
+
+
+
+"""
+===================================
+            Structures
+===================================
+"""
+
+"""
+Make the structure for MSLHOOKSTRUCT, which is defined on microsoft
+    - https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-msllhookstruct  
+
+ULONG_PTR is not included in wintypes but is defined as: 
+    #typedef unsigned __int3264 ULONG_PTR;
+Hence can be redefine in code as c_uint64 
+"""
+class MSLHOOKSTRUCT(ctypes.Structure):
+    _fields_ = [
+        ("pt", POINT),
+        ("mouseData", DWORD),
+        ("flags", DWORD),
+        ("time", DWORD),
+        ("dwExtraInfo",ULONG_PTR)
+    ]
+
+class KBDLLHOOKSTRUCT(ctypes.Structure):
+    _fields_ = [
+        ("vkCode"  , DWORD),
+        ("scanCode", DWORD),
+        ("flags"   , DWORD),
+        ("time"    , DWORD),
+        ("dwExtraInfo", ULONG_PTR)
+    ]
+
+"""
+Define the structure of LowLevelMouseProc
+"""
+LLMP = ctypes.WINFUNCTYPE(
+    LRESULT,
+    c_int,
+    WPARAM,
+    LPARAM
+)
+
+LLKP = ctypes.WINFUNCTYPE(
+    LRESULT,
+    c_int,
+    WPARAM,
+    LPARAM
+)
+
+class HARDWAREINPUT(ctypes.Structure):
+    _fields_ = [
+        ("uMsg", DWORD),
+        ("wParamL", WORD),
+        ("wParamH", WORD)
+    ]
+
+class KEYBDINPUT(ctypes.Structure):
+    _fields_ = [
+        ("wVk", WORD),
+        ("wScan", WORD),
+        ("dwFlags", DWORD),
+        ("time", DWORD),
+        ("dwExtraInfo", ULONG_PTR)
+    ]
+
+class MOUSEINPUT(ctypes.Structure):
+    _fields_ = [
+        ("dx", ctypes.c_long),
+        ("dy", ctypes.c_long),
+        ("mouseData", DWORD),
+        ("dwFlags", DWORD),
+        ("time", DWORD),
+        ("dwExtraInfo", ULONG_PTR)
+    ]
+
+class UNIONINPUT(ctypes.Union):
+    _fields_ = [
+        ("mi", MOUSEINPUT),
+        ("ki", KEYBDINPUT),
+        ("hi", HARDWAREINPUT)
+    ]
+
+class INPUT(ctypes.Structure):
+    _fields_ = [
+        ("type", DWORD),
+        ("union", UNIONINPUT)
+    ]
