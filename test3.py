@@ -112,7 +112,7 @@ def listen():
             match wParam:
                 case v.WM_KEYUP:
                     if keyboardStruct.vkCode >= 60 and keyboardStruct.vkCode <= 90:
-                        print(f"pressed: {(keyboardStruct.vkCode)}")
+                        print(f"pressed: {chr(keyboardStruct.vkCode)}")
 
         return ctypes.windll.user32.CallNextHookEx(None, nCode, wParam, lParam)
 

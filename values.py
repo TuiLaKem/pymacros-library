@@ -54,6 +54,8 @@ WM_MOUSEMOVE = 0x0200
 
 WH_KEYBOARD_LL = 13
 WM_KEYUP = 0x0101
+INPUT_KEYBOARD = 1
+KEYEVENTF_KEYUP = 0x0002
 """
 ===================================
         Missing Types
