@@ -34,8 +34,10 @@ Specify that it will take in the correct types, ensure no overflow(common issue)
 """
 user32.CallNextHookEx.argtypes = [wintypes.HHOOK, ctypes.c_int, WPARAM, LPARAM]
 user32.CallNextHookEx.restype  = LRESULT
-
-
+user32.DefWindowProcW.argtypes = [wintypes.HWND, wintypes.UINT, WPARAM, LPARAM]
+user32.DefWindowProcW.restype = LRESULT
+user32.GetWindowLongPtrW.argtypes = (ctypes.c_void_p, ctypes.c_int)
+user32.GetWindowLongPtrW.restype = ctypes.c_void_p
 
 """
 ===================================
@@ -67,6 +69,30 @@ class KBDLLHOOKSTRUCT(ctypes.Structure):
         ("flags"   , DWORD),
         ("time"    , DWORD),
         ("dwExtraInfo", ULONG_PTR)
+    ]
+
+
+
+WNDPROC = ctypes.WINFUNCTYPE(
+    LRESULT,
+    HWND,
+    UINT,
+    WPARAM,
+    LPARAM
+)
+
+class WNDCLASS(ctypes.Structure):
+    _fields_ = [
+        ("style", UINT),
+        ("lpfnWndProc", WNDPROC),
+        ("cbClsExtra", ctypes.c_int),
+        ("cbWndExtra", ctypes.c_int),
+        ("hInstance", HINSTANCE),
+        ("hIcon", HICON),
+        ("hCursor", HCURSOR),
+        ("hbrBackground", HBRUSH),
+        ("lpszMenuName", LPCWSTR),
+        ("lpszClassName", LPCWSTR),
     ]
 
 """
@@ -124,3 +150,5 @@ class INPUT(ctypes.Structure):
         ("type", DWORD),
         ("union", UNIONINPUT)
     ]
+
+

@@ -33,13 +33,7 @@ user32.DefWindowProcW.restype = LRESULT
 
 
 HCURSOR = HANDLE
-WNDPROC = ctypes.WINFUNCTYPE(
-    LRESULT,
-    HWND,
-    UINT,
-    WPARAM,
-    LPARAM
-)
+
 
 @WNDPROC
 def WindowProc(hwnd, msg, wparam, lparam):
@@ -51,19 +45,7 @@ def WindowProc(hwnd, msg, wparam, lparam):
 # -------------------------------
 # WNDCLASS structure
 # -------------------------------
-class WNDCLASS(ctypes.Structure):
-    _fields_ = [
-        ("style", UINT),
-        ("lpfnWndProc", WNDPROC),
-        ("cbClsExtra", ctypes.c_int),
-        ("cbWndExtra", ctypes.c_int),
-        ("hInstance", HINSTANCE),
-        ("hIcon", HICON),
-        ("hCursor", HCURSOR),
-        ("hbrBackground", HBRUSH),
-        ("lpszMenuName", LPCWSTR),
-        ("lpszClassName", LPCWSTR),
-    ]
+
 
 hInstance = kernel32.GetModuleHandleW(None)
 className = "MyWindowClass"
