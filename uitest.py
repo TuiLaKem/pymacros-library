@@ -1,5 +1,5 @@
 from depends.dependencies import *
-
+import pymacros
 
 RECORD_BTN = 100
 STOP_BTN = 200
@@ -13,8 +13,13 @@ def WndProc(hwnd, msg, wparam, lparam):
     if msg == WM_COMMAND:
         if wparam == RECORD_BTN:
             print("recording")
+
+            pymacros.trackMouseAndKeyboard()
+            
         if wparam == STOP_BTN:
             print("stop")
+
+            pymacros.quitTracking()
     return user32.DefWindowProcW(hwnd, msg, wparam,lparam)
 
 hInstance = kernel32.GetModuleHandleW(None)
@@ -55,7 +60,7 @@ button = user32.CreateWindowExW(
 button2 = user32.CreateWindowExW(
     0,
     "Button",
-    "Record",
+    "Stop",
     WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
     200,100,100,100,
     hwnd,
