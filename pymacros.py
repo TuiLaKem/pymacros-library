@@ -1,5 +1,29 @@
 from depends.dependencies import *
 import string
+import time
+
+class MInfo:
+    def __init__(self, x, y, t, lr):
+        self.x = x
+        self.y = y
+        self.t = t
+        self.lr = lr
+    def printItem(self):
+        if(self.lr == 0):
+            print("MOUSE LEFT:", self.x, self.y,"AT:", self.t)
+        if(self.lr == 1):
+            print("MOUSE RIGHT:", self.x, self.y,"AT:", self.t)
+class KbInfos:
+    def __init__(self, key, t):
+        self.key = key
+        self.t = t
+    def printItem(self):
+        print("KEYBOARD:", chr(self.key),"AT:", self.t)
+
+actionsList = []
+
+def clearList():
+    actionsList = []
 
 
 """
@@ -69,11 +93,6 @@ def trackKeyboard():
 
         return ctypes.windll.user32.CallNextHookEx(None, nCode, wParam, lParam)
 
-
-
-
-
-
     """
     Setup window hooks for any global mouse event, then call the function LowLevelMouseProc in thread 0
     """
@@ -140,11 +159,11 @@ def trackMouseAndKeyboard():
             keyboardStruct = ctypes.cast(lParam, ctypes.POINTER(KBDLLHOOKSTRUCT)).contents
 
             match wParam:
-                case v.WM_KEYUP:
-                    if keyboardStruct.vkCode >= 60 and keyboardStruct.vkCode <= 90:
-                        print(f"pressed: {chr(keyboardStruct.vkCode)}")
-                    if chr(keyboardStruct.vkCode) == 'V':
-                        quitTracking()
+                case v.WM_KEYDOWN:
+                    if keyboardStruct.vkCode >= 32 and keyboardStruct.vkCode <= 126:
+                        print(f"pressed: {chr(keyboardStruct.vkCode)} ", time.time())
+                        actionsList.append(KbInfos(keyboardStruct.vkCode, time.time()))
+
 
         return ctypes.windll.user32.CallNextHookEx(None, nCode, wParam, lParam)
 
@@ -155,9 +174,11 @@ def trackMouseAndKeyboard():
 
             match wparam:
                 case v.WM_LBUTTONDOWN:
-                    print("LEFT ",mouseStruct.pt.x, mouseStruct.pt.y)
+                    # print("LEFT ",mouseStruct.pt.x, mouseStruct.pt.y, time.time())
+                    actionsList.append(MInfo(mouseStruct.pt.x, mouseStruct.pt.y, time.time(), 0))
                 case v.WM_RBUTTONDOWN:
-                    print("RIGHT ",mouseStruct.pt.x, mouseStruct.pt.y)
+                    # print("RIGHT ",mouseStruct.pt.x, mouseStruct.pt.y, time.time())
+                    actionsList.append(MInfo(mouseStruct.pt.x, mouseStruct.pt.y, time.time(), 1))
 
         return ctypes.windll.user32.CallNextHookEx(None,nCode, wparam, lparam)
     

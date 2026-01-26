@@ -38,6 +38,11 @@ user32.DefWindowProcW.argtypes = [wintypes.HWND, wintypes.UINT, WPARAM, LPARAM]
 user32.DefWindowProcW.restype = LRESULT
 user32.GetWindowLongPtrW.argtypes = (ctypes.c_void_p, ctypes.c_int)
 user32.GetWindowLongPtrW.restype = ctypes.c_void_p
+user32.DestroyWindow.argtypes = [wintypes.HWND]
+user32.DestroyWindow.restype = wintypes.BOOL
+
+user32.ShowWindow.argtypes = (ctypes.c_void_p, ctypes.c_int)
+user32.ShowWindow.restype = ctypes.c_bool
 
 """
 ===================================
@@ -81,6 +86,12 @@ WNDPROC = ctypes.WINFUNCTYPE(
     LPARAM
 )
 
+"""
+Structure for stuff that utilize wndclass such as registering window before createwindowexw
+=============================
+    WNDCLASS STRUCTURE
+=============================
+"""
 class WNDCLASS(ctypes.Structure):
     _fields_ = [
         ("style", UINT),
@@ -104,13 +115,23 @@ LLMP = ctypes.WINFUNCTYPE(
     WPARAM,
     LPARAM
 )
-
+"""
+Define the structure of LowLevelKeyBoardProc
+"""
 LLKP = ctypes.WINFUNCTYPE(
     LRESULT,
     c_int,
     WPARAM,
     LPARAM
 )
+
+class BUTTON_SPLITINFO(ctypes.Structure):
+    _fields_ = [
+        ("mask", UINT),
+        ("himlGlyph", ctypes),
+        (),
+        ()
+    ]
 
 class HARDWAREINPUT(ctypes.Structure):
     _fields_ = [
@@ -152,3 +173,5 @@ class INPUT(ctypes.Structure):
     ]
 
 
+def LOWORD(x):
+    return x & 0xFFFF

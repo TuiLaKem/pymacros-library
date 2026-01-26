@@ -12,14 +12,22 @@ def WndProc(hwnd, msg, wparam, lparam):
         user32.PostQuitMessage(0)
     if msg == WM_COMMAND:
         if wparam == RECORD_BTN:
-            print("recording")
-
+            user32.ShowWindow(button2, SW_SHOW)
+            hideWin(button)
+            
+            pymacros.clearList()
             pymacros.trackMouseAndKeyboard()
             
         if wparam == STOP_BTN:
-            print("stop")
-
+            
+            user32.ShowWindow(button, SW_SHOW)
             pymacros.quitTracking()
+            hideWin(button2)
+            if pymacros.actionsList:
+                for item in pymacros.actionsList:
+                    item.printItem()
+
+            
     return user32.DefWindowProcW(hwnd, msg, wparam,lparam)
 
 hInstance = kernel32.GetModuleHandleW(None)
@@ -36,8 +44,8 @@ hwnd = user32.CreateWindowExW(
     0,
     className,
     "Testing",
-    WS_OVERLAPPEDWINDOW | WS_VISIBLE,
-    0,0,400,400,
+    WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE ,
+    0,0,400,300,
     None,
     None,
     hInstance,
@@ -48,8 +56,8 @@ button = user32.CreateWindowExW(
     0,
     "Button",
     "Record",
-    WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
-    100,100,100,100,
+    WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON ,
+    145,100,75,50,
     hwnd,
     RECORD_BTN,
     user32.GetWindowLongPtrW(hwnd, GWLP_HINSTANCE),
@@ -62,12 +70,16 @@ button2 = user32.CreateWindowExW(
     "Button",
     "Stop",
     WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
-    200,100,100,100,
+    145,150,75,50,
     hwnd,
     STOP_BTN,
     user32.GetWindowLongPtrW(hwnd, GWLP_HINSTANCE),
     None
 )
+
+def hideWin(btn):
+    user32.ShowWindow(btn, SW_HIDE)
+    user32.UpdateWindow(hwnd)
 
 msg = MSG()
 while user32.GetMessageW(ctypes.byref(msg), None, 0, 0) != 0:
