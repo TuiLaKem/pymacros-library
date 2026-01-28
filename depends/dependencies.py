@@ -2,7 +2,7 @@ import ctypes
 from depends.values import *
 import depends.values as v
 from ctypes import wintypes, WINFUNCTYPE, Structure, c_int, POINTER
-from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR, POINT,DWORD, WORD
+from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR, POINT,DWORD, WORD,LPSTR,LPWSTR
 
 """
 =============================
@@ -11,7 +11,7 @@ from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR,
 """
 user32 = ctypes.windll.user32
 kernel32 = ctypes.windll.kernel32
-
+comctl32 = ctypes.windll.comctl32
 
 
 """
@@ -125,14 +125,25 @@ LLKP = ctypes.WINFUNCTYPE(
     LPARAM
 )
 
-class BUTTON_SPLITINFO(ctypes.Structure):
+class INITCOMMONCONTROLEX(ctypes.Structure):
     _fields_ = [
-        ("mask", UINT),
-        ("himlGlyph", ctypes),
-        (),
-        ()
+        ("dwSize", DWORD),
+        ("dwICC", DWORD)
     ]
+icc = INITCOMMONCONTROLEX(ctypes.sizeof(INITCOMMONCONTROLEX), 
+                           ICC_TAB_CLASSES)
+comctl32.InitCommonControlsEx(ctypes.byref(icc))
 
+class TCITEM(ctypes.Structure):
+    _fields_ = [
+        ("mask",        UINT),
+        ("dwState",     DWORD),
+        ("dwStateMask", DWORD),
+        ("pszText",     LPWSTR),
+        ("cchTextMax",  c_int),
+        ("iItem",       c_int),
+        ("lParam",      LPARAM)
+    ]
 class HARDWAREINPUT(ctypes.Structure):
     _fields_ = [
         ("uMsg", DWORD),
@@ -175,3 +186,4 @@ class INPUT(ctypes.Structure):
 
 def LOWORD(x):
     return x & 0xFFFF
+
