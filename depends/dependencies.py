@@ -2,7 +2,7 @@ import ctypes
 from depends.values import *
 import depends.values as v
 from ctypes import wintypes, WINFUNCTYPE, Structure, c_int, POINTER
-from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR, POINT,DWORD, WORD,LPSTR,LPWSTR
+from ctypes.wintypes import HWND,HINSTANCE,UINT,HICON,MSG,HANDLE,HBRUSH,LPCWSTR, POINT,DWORD, WORD,LPSTR,LPWSTR,INT
 
 """
 =============================
@@ -24,6 +24,7 @@ WPARAM  = ctypes.c_uint64
 LRESULT = ctypes.c_int64 # LPARAM  = ctypes.c_ulonglong
 LPARAM = ctypes.c_uint64
 ULONG_PTR = ctypes.c_uint64 #typedef unsigned __int3264 ULONG_PTR;
+UINT_PTR = ctypes.c_uint64
 HCURSOR = wintypes.HANDLE
 
 """
@@ -181,6 +182,13 @@ class INPUT(ctypes.Structure):
     _fields_ = [
         ("type", DWORD),
         ("union", UNIONINPUT)
+    ]
+
+class NMHDR(ctypes.Structure):
+    _fields_ = [
+        ("hwndFrom", HWND),
+        ("idFrom", UINT_PTR),
+        ("code", INT) # Normally Uint but notify usually gives negative
     ]
 
 
