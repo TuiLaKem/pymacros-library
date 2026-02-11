@@ -9,6 +9,7 @@ def WndProc(hwnd, msg, wparam, lparam):
     if msg == WM_DESTROY:
         user32.PostQuitMessage(0)
     if msg == WM_NOTIFY:
+        # print("asd")
         nhmdr = ctypes.cast(lparam,POINTER(NMHDR)).contents
         
         if nhmdr.code == TCN_SELCHANGE:
@@ -17,13 +18,16 @@ def WndProc(hwnd, msg, wparam, lparam):
             
             for i,page in enumerate(pg):
                 if index == i:
-                    print(i, "Shwo")
+                    # print(i, "Shwo")
                     user32.ShowWindow(page, SW_SHOW)
                 else:
-                    print(i, "Hide")
+                    # print(i, "Hide")
                     user32.ShowWindow(page, SW_HIDE)
                 # user32.InvalidateRect(page, None, True)
                 # user32.UpdateWindow(page)   
+
+        if msg == WM_COMMAND:
+            print("as")
 
                 
             
@@ -73,7 +77,7 @@ for i in range(3):
             name,
             WS_CHILD | WS_VISIBLE,
             0,25,365, 240,
-            tabhwnd,
+            mainhwnd,
             None,
             hInstance,
             None
@@ -96,7 +100,7 @@ for i in range(3):
             0,
             "STATIC",
             name,
-            WS_CHILD | WS_VISIBLE,
+            WS_CHILD | WS_VISIBLE |SS_NOTIFY,
             0,25,365, 240,
             tabhwnd,
             None,

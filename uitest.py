@@ -76,6 +76,17 @@ button2 = user32.CreateWindowExW(
     user32.GetWindowLongPtrW(hwnd, GWLP_HINSTANCE),
     None
 )
+button3 = user32.CreateWindowExW(
+    0,
+    "Button",
+    "Start",
+    WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
+    0,50,75,50,
+    hwnd,
+    STOP_BTN,
+    user32.GetWindowLongPtrW(hwnd, GWLP_HINSTANCE),
+    None
+)
 
 def hideWin(btn):
     user32.ShowWindow(btn, SW_HIDE)

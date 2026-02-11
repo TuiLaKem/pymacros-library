@@ -87,6 +87,14 @@ WNDPROC = ctypes.WINFUNCTYPE(
     LPARAM
 )
 
+OnNotify = ctypes.WINFUNCTYPE(
+    LRESULT,
+    HWND,
+    HWND,
+    LPARAM,
+
+)
+
 """
 Structure for stuff that utilize wndclass such as registering window before createwindowexw
 =============================
