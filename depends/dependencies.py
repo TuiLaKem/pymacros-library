@@ -125,13 +125,13 @@ LLKP = ctypes.WINFUNCTYPE(
     LPARAM
 )
 
-class BUTTON_SPLITINFO(ctypes.Structure):
-    _fields_ = [
-        ("mask", UINT),
-        ("himlGlyph", ctypes),
-        (),
-        ()
-    ]
+# class BUTTON_SPLITINFO(ctypes.Structure):
+#     _fields_ = [
+#         ("mask", UINT),
+#         ("himlGlyph", ctypes),
+#         (),
+#         ()
+#     ]
 
 class HARDWAREINPUT(ctypes.Structure):
     _fields_ = [
