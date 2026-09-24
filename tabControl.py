@@ -120,14 +120,14 @@ for i in range(3):
         )
         pg.append(pgHwnd)
 
-def add_tab(index, text):
-    item = TCITEM()
-    item.mask = TCIF_TEXT
-    item.pszText = ctypes.c_wchar_p(text)
-    user32.SendMessageW(tabhwnd,TCM_INSERTITEMW, index, ctypes.byref(item))
+# def add_tab(index, text):
+#     item = TCITEM()
+#     item.mask = TCIF_TEXT
+#     item.pszText = ctypes.c_wchar_p(text)
+#     user32.SendMessageW(tabhwnd,TCM_INSERTITEMW, index, ctypes.byref(item))
 
-add_tab(0,"Record")
-add_tab(1,"Run")
+# add_tab(0,"Record")
+# add_tab(1,"Run")
 
 
 
