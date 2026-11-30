@@ -1,2 +1,6 @@
 simple library for recording simulating mouse/keyboard event along with api for UI, though 
-recommending using tkinter
+recommending using tkinter, currently working on threading so the library can work with Tkinter.
+
+as of Nov 2026, you can only build terminal applications with the library.
+
+also this is Windows specific library, since it is using many of the windows headers.
